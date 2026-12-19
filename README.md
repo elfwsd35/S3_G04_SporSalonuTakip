@@ -7,7 +7,7 @@ MBP 207 Görsel Programlama dersi dönem sonu projesi. Section 3, Grup 04.
 | Üye | Öğrenci no | GitHub kullanıcı adı | Sorumlu olduğu dosyalar / sınıflar |
 |---|---|---|---|
 | Elif Karataş | 20252425219 | elfwsd35 | Veri tabanı katmanı: `database/veritabani.py` (**VeriTabani**), `models/paket.py` (**UyelikPaketi**), `models/ders_kaydi.py` (**DersKaydi**), `models/hatalar.py` (**SalonHatasi**, **DogrulamaHatasi**, **IsKuraliHatasi**), `services/salon_yonetimi.py` (**SalonYonetimi**), `veritabani.sql` |
-| Arzu Oktay | 20252425258 | arrzuoktayy | Model ve arayüz katmanı: `models/kisi.py` (**Kisi**), `models/uye.py` (**Uye**), `models/antrenor.py` (**Antrenor**), `models/ders.py` (**Ders**), `models/dogrulama.py`, `gui/` klasöründeki tüm ekranlar, `main.py` |
+| Arzu Oktay | 20252425258 | arrzuoktayy | Model ve arayüz katmanı: `models/kisi.py` (**Kisi**), `models/uye.py` (**Uye**), `models/antrenor.py` (**Antrenor**), `models/ders.py` (**Ders**), `models/dogrulama.py`, `test_modeller.py` (model testleri), `gui/` klasöründeki tüm ekranlar, `main.py` |
 
 Ortak yapılanlar: sınıf diyagramı, ekran görüntüleri, sunum.
 
@@ -98,7 +98,7 @@ Katmanlar arasındaki akış: **gui → services (SalonYonetimi) → database (V
 |---|---|
 | `kod/` | Kaynak kod, `main.py`, `requirements.txt`, `spor_salonu.db` |
 | `README.md` | Bu dosya |
-| `sinif_diyagrami.png` | UML sınıf diyagramı |
+| `sinif_diyagrami.pdf` | UML sınıf diyagramı |
 | `ekran_goruntuleri.pdf` | Her ekranın görüntüsü ve açıklaması |
 | `veritabani.sql` | CREATE TABLE, örnek INSERT ve temel sorgular |
 | `sunum.pdf` | Ders sunumu |
@@ -109,8 +109,9 @@ Katmanlar arasındaki akış: **gui → services (SalonYonetimi) → database (V
 | Katman / dosya | Kullanılan araç | Ne için kullanıldı |
 |---|---|---|
 | Arayüz (`gui/`) | ChatGPT | Pencere yerleşimi, tema ve arayüz kodu |
-| Veri tabanı şeması ve SQL (`veritabani.sql`, sorgular) | Kullanılmadı | - |
+| Veri tabanı şeması ve SQL (`veritabani.sql`, sorgular) | Claude | `veritabani.sql` içindeki rapor sorguları |
 | Dokümantasyon (README, sınıf diyagramı) | Claude ve grup üyeleri | README düzenleme, diyagram çizimi |
+| Sunum (`sunum.pdf`) | Claude, Gemini | Sunum tasarımı; kapak ve arka plan görselleri |
 | Python OOP iş mantığı (`models/`, `services/`, `database/veritabani.py`) | Kullanılmadı | Sadece bazı yerler için yardım alındı |
 
 ## GitHub deposu
