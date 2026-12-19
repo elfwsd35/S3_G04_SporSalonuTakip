@@ -200,3 +200,49 @@ INSERT INTO uyeler (ad, soyad, telefon, eposta, paket_id, baslangic_tarihi, biti
 VALUES ('Zeynep', 'Kara', '05551234567', NULL, 1, '2026-12-05', '2027-01-05');
 UPDATE uyeler SET paket_id = 2, bitis_tarihi = '2027-03-05' WHERE telefon = '05551234567';
 DELETE FROM uyeler WHERE telefon = '05551234567';  -- ders kayıtları CASCADE ile silinir
+
+-- ---------------------------------------------------------------------
+-- 4) RAPOR SORGULARI
+--    Salon yönetimi için özet bilgiler. Tarih karşılaştırmaları
+--    'YYYY-AA-GG' biçimindeki metin tarihler üzerinden yapılır.
+-- ---------------------------------------------------------------------
+
+-- Aktif ve süresi dolmuş üye sayıları
+SELECT SUM(CASE WHEN bitis_tarihi >= DATE('now') THEN 1 ELSE 0 END) AS aktif_uye,
+       SUM(CASE WHEN bitis_tarihi <  DATE('now') THEN 1 ELSE 0 END) AS suresi_dolmus_uye
+FROM uyeler;
+
+-- Üyeliği önümüzdeki 10 gün içinde bitecek üyeler (hatırlatma listesi)
+SELECT ad || ' ' || soyad AS uye, telefon, bitis_tarihi,
+       CAST(JULIANDAY(bitis_tarihi) - JULIANDAY(DATE('now')) AS INTEGER) AS kalan_gun
+FROM uyeler
+WHERE bitis_tarihi BETWEEN DATE('now') AND DATE('now', '+10 days')
+ORDER BY bitis_tarihi;
+
+-- Doluluk oranına göre dersler (en dolu ders en üstte)
+SELECT d.ad, d.gun, d.saat, d.kontenjan,
+       COUNT(k.id) AS kayitli,
+       ROUND(100.0 * COUNT(k.id) / d.kontenjan, 1) AS doluluk_yuzde
+FROM dersler d
+LEFT JOIN ders_kayitlari k ON k.ders_id = d.id
+GROUP BY d.id
+ORDER BY doluluk_yuzde DESC;
+
+-- Antrenör başına ders ve toplam katılımcı sayısı
+SELECT a.ad || ' ' || a.soyad AS antrenor, a.uzmanlik,
+       COUNT(DISTINCT d.id) AS ders_sayisi,
+       COUNT(k.id) AS toplam_kayit
+FROM antrenorler a
+LEFT JOIN dersler d        ON d.antrenor_id = a.id
+LEFT JOIN ders_kayitlari k ON k.ders_id = d.id
+GROUP BY a.id
+ORDER BY toplam_kayit DESC;
+
+-- Paketlere göre üye dağılımı ve paket ücretleri toplamı
+SELECT p.ad AS paket, p.sure_ay, p.ucret,
+       COUNT(u.id) AS uye_sayisi,
+       ROUND(COUNT(u.id) * p.ucret, 2) AS toplam_tutar
+FROM paketler p
+LEFT JOIN uyeler u ON u.paket_id = p.id
+GROUP BY p.id
+ORDER BY uye_sayisi DESC;
