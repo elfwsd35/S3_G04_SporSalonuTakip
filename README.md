@@ -39,6 +39,9 @@ Bu masaüstü uygulaması şunları tek yerde toplar:
 
 Komut satırından çalıştırmak için `kod` klasöründe: `python main.py`
 
+Testleri çalıştırmak için `kod` klasöründe: `python -m unittest test_modeller -v`
+(PyCharm'da `test_modeller.py` dosyasına sağ tıklayıp **Run** seçeneği de kullanılabilir.)
+
 `spor_salonu.db` dosyası silinirse uygulama ilk açılışta tabloları yeniden oluşturur ve örnek verileri ekler.
 
 ## Proje yapısı
@@ -48,6 +51,7 @@ kod/
 ├── main.py                  Başlangıç dosyası
 ├── requirements.txt
 ├── spor_salonu.db           SQLite veri tabanı
+├── test_modeller.py         Model doğrulamaları için otomatik testler (unittest)
 ├── models/                  İş mantığı sınıfları (model)
 │   ├── kisi.py              Kisi (soyut ebeveyn sınıf)
 │   ├── uye.py               Uye(Kisi)
